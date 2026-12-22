@@ -1,0 +1,3099 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedScheme = localStorage.getItem('color-scheme');
+      if (savedScheme === 'light' || savedScheme === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch {}
+  </script>
+  <title>EIIN School Info Viewer | প্রতিষ্ঠান তথ্য</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-light: #f7f5f4;
+      --bg-dark: #110d0b;
+      --surface-light: #ffffff;
+      --surface-dark: #1c1613;
+      --surface-alt-light: #f3f0ee;
+      --surface-alt-dark: #261f1a;
+      --border-light: #e2dbd7;
+      --border-dark: #362c25;
+      --text-light: #211711;
+      --text-dark: #f1ece8;
+      --muted-light: #64574f;
+      --muted-dark: #b3a59c;
+      --brand-light: #6e300a;
+      --brand-dark: #d1763c;
+      --brand-hover-light: #592708;
+      --brand-hover-dark: #e0905d;
+      --brand-text-light: #ffffff;
+      --brand-text-dark: #211106;
+      --brand-soft-light: #f3e7e0;
+      --brand-soft-dark: #382011;
+      --accent-gold-light: #9a6700;
+      --accent-gold-dark: #f0b74b;
+      --accent-gold-bg-light: #fff6df;
+      --accent-gold-bg-dark: #31250b;
+      --danger-light: #b42318;
+      --danger-dark: #ff8a80;
+      --danger-bg-light: #fef2f2;
+      --danger-bg-dark: #2f1414;
+      --json-bg-light: #faf9f8;
+      --json-bg-dark: #15100d;
+      --json-key-light: #6e300a;
+      --json-key-dark: #e1905c;
+      --json-str-light: #733d16;
+      --json-str-dark: #e7c4a5;
+      --json-num-light: #b45309;
+      --json-num-dark: #fbbf24;
+      --json-bool-light: #a45114;
+      --json-bool-dark: #e6cdb4;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-alt: var(--surface-alt-light);
+      --border: var(--border-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --brand: var(--brand-light);
+      --brand-hover: var(--brand-hover-light);
+      --brand-text: var(--brand-text-light);
+      --brand-soft: var(--brand-soft-light);
+      --accent-gold: var(--accent-gold-light);
+      --accent-gold-bg: var(--accent-gold-bg-light);
+      --danger: var(--danger-light);
+      --danger-bg: var(--danger-bg-light);
+      --json-bg: var(--json-bg-light);
+      --json-key: var(--json-key-light);
+      --json-str: var(--json-str-light);
+      --json-num: var(--json-num-light);
+      --json-bool: var(--json-bool-light);
+      --shadow-sm: 0 1px 2px rgba(35, 23, 16, 0.06), 0 1px 3px rgba(35, 23, 16, 0.08);
+      --shadow-md: 0 8px 24px rgba(35, 23, 16, 0.1);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.25);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+
+      --font-sans: 'Inter', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      color-scheme: light dark;
+      accent-color: var(--brand);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-alt: var(--surface-alt-dark);
+        --border: var(--border-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --brand: var(--brand-dark);
+        --brand-hover: var(--brand-hover-dark);
+        --brand-text: var(--brand-text-dark);
+        --brand-soft: var(--brand-soft-dark);
+        --accent-gold: var(--accent-gold-dark);
+        --accent-gold-bg: var(--accent-gold-bg-dark);
+        --danger: var(--danger-dark);
+        --danger-bg: var(--danger-bg-dark);
+        --json-bg: var(--json-bg-dark);
+        --json-key: var(--json-key-dark);
+        --json-str: var(--json-str-dark);
+        --json-num: var(--json-num-dark);
+        --json-bool: var(--json-bool-dark);
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+        --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --brand: light-dark(var(--brand-light), var(--brand-dark));
+        --brand-hover: light-dark(var(--brand-hover-light), var(--brand-hover-dark));
+        --brand-text: light-dark(var(--brand-text-light), var(--brand-text-dark));
+        --brand-soft: light-dark(var(--brand-soft-light), var(--brand-soft-dark));
+        --accent-gold: light-dark(var(--accent-gold-light), var(--accent-gold-dark));
+        --accent-gold-bg: light-dark(var(--accent-gold-bg-light), var(--accent-gold-bg-dark));
+        --danger: light-dark(var(--danger-light), var(--danger-dark));
+        --danger-bg: light-dark(var(--danger-bg-light), var(--danger-bg-dark));
+        --json-bg: light-dark(var(--json-bg-light), var(--json-bg-dark));
+        --json-key: light-dark(var(--json-key-light), var(--json-key-dark));
+        --json-str: light-dark(var(--json-str-light), var(--json-str-dark));
+        --json-num: light-dark(var(--json-num-light), var(--json-num-dark));
+        --json-bool: light-dark(var(--json-bool-light), var(--json-bool-dark));
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      scrollbar-gutter: stable;
+      scroll-padding-top: 84px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-block-size: 100dvb;
+      display: flex;
+      flex-direction: column;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, color-mix(in srgb, var(--brand) 12%, transparent), transparent);
+    }
+
+    .container {
+      inline-size: min(100% - 2rem, 1280px);
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      padding-block: 1.1rem;
+      border-block-end: 1px solid var(--border);
+      background-color: color-mix(in srgb, var(--surface) 84%, transparent);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: safe center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-mark {
+      inline-size: 40px;
+      block-size: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--brand), color-mix(in srgb, var(--brand) 72%, #76340f));
+      color: var(--brand-text);
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      inline-size: 40px;
+      block-size: 40px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--brand);
+      background: var(--surface-alt);
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .icon-sun { display: block; }
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .icon-moon { display: none; }
+    }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .icon-sun { display: block; }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .icon-moon { display: none; }
+
+    /* Main */
+    main {
+      flex: 1;
+      padding-block: 1.75rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* Search Hero */
+    .search-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.25rem, 3vw, 2rem);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-heading {
+      margin: 0 0 0.35rem;
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .search-desc {
+      margin: 0 0 1.25rem;
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-inline-size: 62ch;
+    }
+
+    .search-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: stretch;
+    }
+
+    .input-wrap {
+      position: relative;
+      flex: 1 1 240px;
+      min-inline-size: 0;
+    }
+
+    .input-wrap svg {
+      position: absolute;
+      inset-inline-start: 1rem;
+      inset-block-start: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .eiin-input {
+      inline-size: 100%;
+      block-size: 48px;
+      padding-inline: 2.75rem 1rem;
+      font-size: 1.05rem;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .eiin-input:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 20%, transparent);
+    }
+
+    .btn-primary {
+      inline-size: auto;
+      min-inline-size: 140px;
+      block-size: 48px;
+      padding-inline: 1.4rem;
+      border: none;
+      border-radius: var(--radius-md);
+      background: var(--brand);
+      color: var(--brand-text);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--brand-hover);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .btn-primary:focus-visible,
+    .btn-secondary:focus-visible,
+    .chip-btn:focus-visible,
+    .view-btn:focus-visible,
+    .icon-btn:focus-visible,
+    .avatar-btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .quick-row {
+      margin-block-start: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: var(--radius-pill);
+      padding: 0.28rem 0.78rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    /* Status / Error */
+    .status-banner {
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .status-banner.error {
+      border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .status-banner[hidden] {
+      display: none;
+    }
+
+    /* Institute Summary */
+    .summary-card {
+      background: linear-gradient(135deg, var(--surface) 0%, color-mix(in srgb, var(--brand-soft) 55%, var(--surface)) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.1rem, 2.5vw, 1.6rem);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .summary-card[hidden] {
+      display: none;
+    }
+
+    .summary-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      margin-block-end: 0.55rem;
+    }
+
+    .summary-title {
+      margin: 0;
+      font-size: clamp(1.3rem, 2.6vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .summary-meta {
+      margin: 0.4rem 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1rem;
+    }
+
+    .stat-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .stat-box {
+      min-inline-size: 102px;
+      padding: 0.7rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .stat-value {
+      display: block;
+      font-size: 1.45rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--brand);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-block-start: 0.15rem;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: safe center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toolbar[hidden] {
+      display: none;
+    }
+
+    .toolbar-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      flex: 1 1 320px;
+      min-inline-size: 0;
+    }
+
+    .filter-input,
+    .filter-select {
+      block-size: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding-inline: 0.85rem;
+      min-inline-size: 0;
+    }
+
+    .filter-input {
+      flex: 1 1 200px;
+    }
+
+    .filter-select {
+      flex: 0 1 210px;
+    }
+
+    .filter-input:focus,
+    .filter-select:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .segmented {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.42rem 0.78rem;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .view-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--brand);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary {
+      block-size: 38px;
+      padding-inline: 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--brand);
+      background: var(--surface-alt);
+    }
+
+    .result-count {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .result-count[hidden] {
+      display: none;
+    }
+
+    /* Card Grid with Subgrid Alignment */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 275px), 1fr));
+      gap: 1.15rem;
+    }
+
+    .card-grid[hidden] {
+      display: none;
+    }
+
+    .card {
+      grid-row: span 4;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      grid-template-rows: subgrid;
+      gap: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow: clip;
+      container-type: inline-size;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: color-mix(in srgb, var(--brand) 45%, var(--border));
+    }
+
+    .card-media {
+      position: relative;
+      background: var(--surface-alt);
+      border-block-end: 1px solid var(--border);
+    }
+
+    .avatar-btn {
+      display: block;
+      inline-size: 100%;
+      padding: 0;
+      margin: 0;
+      border: none;
+      background: transparent;
+      cursor: zoom-in;
+      aspect-ratio: 4 / 3;
+      overflow: clip;
+    }
+
+    .card-photo {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.25s ease;
+    }
+
+    .avatar-btn:hover .card-photo {
+      transform: scale(1.03);
+    }
+
+    .photo-fallback {
+      inline-size: 100%;
+      block-size: 100%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--brand-soft), var(--surface-alt));
+      color: var(--brand);
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-overlay {
+      position: absolute;
+      inset-block-start: 0.65rem;
+      inset-inline-start: 0.65rem;
+      max-inline-size: calc(100% - 1.3rem);
+      padding: 0.24rem 0.65rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      color: var(--brand);
+      border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent);
+      backdrop-filter: blur(8px);
+      white-space: nowrap;
+      overflow: clip;
+      text-overflow: ellipsis;
+    }
+
+    .badge-overlay.is-head {
+      background: color-mix(in srgb, var(--accent-gold-bg) 95%, transparent);
+      color: var(--accent-gold);
+      border-color: color-mix(in srgb, var(--accent-gold) 35%, transparent);
+    }
+
+    .index-pill {
+      position: absolute;
+      inset-block-start: 0.65rem;
+      inset-inline-end: 0.65rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      background: rgba(28, 19, 14, 0.72);
+      color: #ffffff;
+      backdrop-filter: blur(6px);
+    }
+
+    .card-header {
+      padding: 0.95rem 1rem 0.35rem;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .card-subtitle {
+      margin: 0.12rem 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .card-body {
+      padding: 0.45rem 1rem 0.9rem;
+    }
+
+    .detail-list {
+      margin: 0;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+    }
+
+    .detail-row {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 0.5rem;
+      align-items: start;
+    }
+
+    .detail-row dt {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.79rem;
+      padding-block-start: 0.08rem;
+    }
+
+    .detail-row dd {
+      margin: 0;
+      color: var(--text);
+      font-weight: 500;
+      overflow-wrap: anywhere;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .detail-row a {
+      color: var(--brand);
+      text-decoration: none;
+    }
+
+    .detail-row a:hover {
+      text-decoration: underline;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .copy-mini {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 0.12rem 0.38rem;
+      font-size: 0.72rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .copy-mini:hover {
+      color: var(--brand);
+      border-color: var(--brand);
+    }
+
+    .card-footer {
+      padding: 0.7rem 1rem;
+      border-block-start: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface-alt) 55%, var(--surface));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .card-footer-actions {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .icon-btn {
+      inline-size: 32px;
+      block-size: 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .details-trigger {
+      border: none;
+      background: transparent;
+      color: var(--brand);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      cursor: pointer;
+      padding: 0.25rem 0.35rem;
+      border-radius: 6px;
+    }
+
+    .details-trigger:hover {
+      background: var(--brand-soft);
+    }
+
+    .details-trigger:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    /* Responsive Table View */
+    .table-wrapper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(680px, 75dvh);
+      container-type: inline-size;
+      overscroll-behavior: contain;
+    }
+
+    .table-wrapper[hidden] {
+      display: none;
+    }
+
+    .data-table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.88rem;
+      text-align: start;
+    }
+
+    .data-table caption {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .data-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+    }
+
+    .data-table th {
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+      padding: 0.8rem 0.85rem;
+      border-block-end: 1px solid var(--border);
+      white-space: nowrap;
+      text-align: start;
+    }
+
+    .data-table td {
+      padding: 0.72rem 0.85rem;
+      border-block-end: 1px solid var(--border);
+      vertical-align: middle;
+      color: var(--text);
+    }
+
+    .data-table tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background: var(--surface);
+      border-inline-end: 1px solid var(--border);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .data-table tbody tr:hover td,
+    .data-table tbody tr:hover th {
+      background: color-mix(in srgb, var(--brand-soft) 35%, var(--surface));
+    }
+
+    .table-person {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .table-thumb-btn {
+      inline-size: 42px;
+      block-size: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 0;
+      overflow: clip;
+      background: var(--surface-alt);
+      cursor: zoom-in;
+      flex-shrink: 0;
+    }
+
+    .table-thumb-btn img {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .table-thumb-fallback {
+      inline-size: 100%;
+      block-size: 100%;
+      display: grid;
+      place-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .table-sub {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .table-badge {
+      display: inline-block;
+      padding: 0.18rem 0.6rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--brand-soft);
+      color: var(--brand);
+      white-space: nowrap;
+    }
+
+    @container (width < 680px) {
+      .data-table,
+      .data-table thead,
+      .data-table tbody,
+      .data-table tr,
+      .data-table th,
+      .data-table td {
+        display: block;
+      }
+
+      .data-table thead {
+        display: none;
+      }
+
+      .data-table tr {
+        margin: 0.75rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        overflow: clip;
+      }
+
+      .data-table tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        background: var(--surface-alt);
+        border-inline-end: none;
+        border-block-end: 1px solid var(--border);
+      }
+
+      .data-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.5rem 0.85rem;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      .data-table td::before {
+        content: attr(data-label);
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--muted);
+        flex-shrink: 0;
+      }
+    }
+
+    /* Pretty Visual JSON View (renders images inline instead of links!) */
+    .json-panel {
+      background: var(--json-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow: clip;
+    }
+
+    .json-panel[hidden] {
+      display: none;
+    }
+
+    .json-panel-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.7rem 1rem;
+      background: var(--surface);
+      border-block-end: 1px solid var(--border);
+    }
+
+    .json-panel-title {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .json-tree {
+      padding: 1rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      max-block-size: 72dvh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .json-line {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .json-node {
+      margin-inline-start: 1.25rem;
+      border-inline-start: 1px dashed var(--border);
+      padding-inline-start: 0.75rem;
+    }
+
+    .json-key { color: var(--json-key); font-weight: 500; }
+    .json-str { color: var(--json-str); }
+    .json-num { color: var(--json-num); }
+    .json-bool { color: var(--json-bool); font-weight: 600; }
+    .json-punct { color: var(--muted); }
+    .json-na { color: var(--muted); font-style: italic; }
+
+    .json-img-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      vertical-align: middle;
+      margin-block: 0.35rem;
+      padding: 0.35rem 0.55rem 0.35rem 0.35rem;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .json-img-btn {
+      border: none;
+      padding: 0;
+      background: transparent;
+      border-radius: 8px;
+      overflow: clip;
+      inline-size: 72px;
+      block-size: 72px;
+      cursor: zoom-in;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .json-img-btn img {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .json-img-caption {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    details.json-collapse > summary {
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.08rem 0.3rem;
+      border-radius: 6px;
+    }
+
+    details.json-collapse > summary:hover {
+      background: var(--surface-alt);
+    }
+
+    details.json-collapse > summary::before {
+      content: '▸';
+      font-size: 0.78rem;
+      color: var(--muted);
+      transition: transform 0.14s ease;
+    }
+
+    details.json-collapse[open] > summary::before {
+      transform: rotate(90deg);
+    }
+
+    .json-preview-thumb {
+      display: inline-grid;
+      place-items: center;
+      inline-size: 26px;
+      block-size: 26px;
+      border-radius: 6px;
+      object-fit: cover;
+      object-position: top center;
+      border: 1px solid var(--border);
+      margin-inline: 0.25rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    /* Generic JSON fallback */
+    .generic-empty {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--muted);
+    }
+
+    .generic-empty[hidden] {
+      display: none;
+    }
+
+    .generic-empty h2 {
+      margin: 0.75rem 0 0.35rem;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    .generic-empty p {
+      margin: 0;
+      font-size: 0.92rem;
+    }
+
+    /* Skeleton loader */
+    .skeleton-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 275px), 1fr));
+      gap: 1.15rem;
+    }
+
+    .skeleton-grid[hidden] {
+      display: none;
+    }
+
+    .skeleton-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: clip;
+    }
+
+    .shimmer {
+      background: linear-gradient(
+        90deg,
+        var(--surface-alt) 25%,
+        color-mix(in srgb, var(--border) 60%, var(--surface-alt)) 50%,
+        var(--surface-alt) 75%
+      );
+      background-size: 200% 100%;
+      animation: shimmer 1.3s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      from { background-position: 200% 0; }
+      to { background-position: -200% 0; }
+    }
+
+    .sk-img { aspect-ratio: 4 / 3; }
+    .sk-body { padding: 1rem; display: grid; gap: 0.65rem; }
+    .sk-line { block-size: 14px; border-radius: 6px; }
+    .sk-line.w-70 { inline-size: 70%; block-size: 18px; }
+    .sk-line.w-45 { inline-size: 45%; }
+    .sk-line.w-90 { inline-size: 90%; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .shimmer { animation: none; }
+      .card, .card-photo, .btn-primary { transition: none; }
+    }
+
+    /* Native Modal Dialogs */
+    dialog:modal {
+      overscroll-behavior: contain;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 0;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-lg);
+      max-inline-size: min(94dvw, 680px);
+      inline-size: 100%;
+      max-block-size: 90dvh;
+      overflow: hidden;
+    }
+
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background: rgba(18, 12, 8, 0.68);
+      backdrop-filter: blur(4px);
+    }
+
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .dialog-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .dialog-close {
+      inline-size: 36px;
+      block-size: 36px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 1.2rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .dialog-close:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .dialog-body {
+      padding: 1.25rem;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .profile-hero {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      align-items: center;
+      margin-block-end: 1.25rem;
+    }
+
+    .profile-photo-frame {
+      inline-size: 136px;
+      block-size: 136px;
+      border-radius: var(--radius-md);
+      overflow: clip;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      flex-shrink: 0;
+    }
+
+    .profile-photo-frame img {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .profile-fields {
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.7rem;
+    }
+
+    .profile-field {
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .profile-field dt {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-block-end: 0.15rem;
+    }
+
+    .profile-field dd {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+
+    dialog#photoDialog {
+      max-inline-size: min(92dvw, 560px);
+    }
+
+    .lightbox-img {
+      display: block;
+      inline-size: 100%;
+      max-block-size: 72dvh;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      inset-block-end: 1.25rem;
+      inset-inline-start: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: var(--surface);
+      padding: 0.55rem 1.1rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-block-start: 1px solid var(--border);
+      padding-block: 1.1rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .meta-credits {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem 1.1rem;
+      margin-block-start: 0.35rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .spinner {
+      inline-size: 16px;
+      block-size: 16px;
+      border: 2px solid currentColor;
+      border-inline-end-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Visual refresh */
+    :root {
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --font-sans: 'Hind Siliguri', 'Inter', system-ui, sans-serif;
+    }
+    body {
+      background-image: radial-gradient(ellipse 75% 34% at 8% 0%, color-mix(in srgb, var(--brand) 10%, transparent), transparent);
+      line-height: 1.55;
+    }
+    .container { inline-size: min(100% - clamp(2rem, 7vw, 6rem), 1180px); }
+    .site-header { padding-block: .9rem; }
+    .brand-mark {
+      inline-size: 46px; block-size: 46px; border-radius: 15px;
+      background: linear-gradient(145deg, #7c3408, #502813);
+      color: white;
+      box-shadow: 0 5px 12px #5e290730;
+    }
+    .brand-title { font-size: 1.2rem; letter-spacing: -.035em; }
+    .brand-subtitle { font-size: .86rem; }
+    .theme-toggle { inline-size: 44px; block-size: 44px; border-radius: 14px; }
+    main { padding-block: clamp(1.4rem, 3vw, 2.6rem) 4rem; gap: 1.5rem; }
+    .search-panel {
+      position: relative; isolation: isolate; overflow: hidden;
+      padding: clamp(1.5rem, 4.5vw, 3.5rem);
+      border: 1px solid #6b4128;
+      border-radius: 28px;
+      background: radial-gradient(ellipse at 90% 10%, #8a4b25 0%, transparent 48%),
+                  linear-gradient(115deg, #3d2010, #542b12 65%, #623012);
+      color: #fff8f4;
+      box-shadow: 0 14px 34px #44220b26;
+    }
+    .hero-content { position: relative; z-index: 1; max-inline-size: min(660px, 66%); }
+    .hero-label {
+      display: inline-flex; align-items: center; gap: .45rem;
+      border: 1px solid #ffffff38; background: #ffffff12;
+      border-radius: 999px; padding: .25rem .8rem;
+      color: #f6dac8; font-size: .78rem; font-weight: 600;
+      letter-spacing: .05em; margin-block-end: 1rem;
+    }
+    .hero-label::before {
+      content: ''; inline-size: 7px; block-size: 7px;
+      border-radius: 50%; background: #f0b58b;
+      box-shadow: 0 0 0 3px #f0b58b22;
+    }
+    .search-heading {
+      font-size: clamp(1.7rem, 3.7vw, 2.7rem);
+      line-height: 1.22; letter-spacing: -.025em; margin-block-end: .6rem;
+    }
+    .search-desc { color: #e9dbd1; font-size: 1.03rem; max-inline-size: 56ch; margin-block-end: 1.5rem; }
+    .search-form { gap: .65rem; }
+    .eiin-input {
+      background: #fff; color: #3b2314; border: 1px solid #e9dfd8;
+      block-size: 54px; border-radius: 14px; color-scheme: light;
+      font-family: var(--font-sans); letter-spacing: .025em;
+    }
+    .input-wrap svg { color: #745a49; }
+    .eiin-input:focus { border-color: #f0b58b; box-shadow: 0 0 0 3px #f0b58b55; }
+    .btn-primary {
+      background: #f0c5a6; color: #3c2110; block-size: 54px;
+      border-radius: 14px; font-weight: 700;
+    }
+    .btn-primary:hover:not(:disabled) { background: #f9dac3; }
+    .quick-row { color: #e9dbd1; margin-block-start: 1rem; }
+    .chip-btn { color: #fff4ec; background: #ffffff16; border-color: #ffffff40; }
+    .chip-btn:hover { color: #fff; background: #ffffff2c; border-color: #ffffff80; }
+    .hero-art {
+      position: absolute; z-index: 0; pointer-events: none;
+      inline-size: min(30%, 310px); inset-inline-end: 3%;
+      inset-block-start: 50%; transform: translateY(-50%);
+      opacity: .9;
+    }
+    .generic-empty {
+      position: relative; border: 1px solid var(--border);
+      padding: clamp(2.5rem, 5vw, 4.5rem) 1.5rem;
+      background: radial-gradient(ellipse at 50% 0%, var(--brand-soft), transparent 65%), var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+    .empty-icon {
+      display: grid; place-items: center; margin: 0 auto 1rem;
+      inline-size: 76px; block-size: 76px; border-radius: 24px;
+      color: var(--brand); background: var(--brand-soft);
+      border: 1px solid color-mix(in srgb, var(--brand) 20%, var(--border));
+    }
+    .generic-empty h2 { font-size: clamp(1.25rem, 2.4vw, 1.65rem); }
+    .generic-empty p { max-inline-size: 48ch; margin-inline: auto; }
+    .summary-card, .toolbar, .person-card, .json-panel {
+      border-radius: var(--radius-lg);
+    }
+    .site-footer { padding-block: 1.4rem; }
+    @media (max-width: 900px) {
+      .hero-art { opacity: .22; inline-size: 29%; inset-inline-end: 2%; }
+      .hero-content { max-inline-size: 100%; }
+    }
+    @media (max-width: 560px) {
+      .container { inline-size: calc(100% - 2rem); }
+      .brand-subtitle { font-size: .76rem; }
+      .brand-title { font-size: 1rem; }
+      .brand-mark { inline-size: 38px; block-size: 38px; border-radius: 12px; }
+      .header-inner { gap: .5rem; }
+      .hero-art { display: none; }
+      .search-panel { border-radius: 22px; }
+      .input-wrap { flex-basis: 100%; }
+      .btn-primary { inline-size: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+
+    /* Copper and amber palette */
+    :root {
+      --bg-light: #f7f4ef;
+      --bg-dark: #1b1510;
+      --surface-light: #ffffff;
+      --surface-dark: #271f18;
+      --surface-alt-light: #f0edff;
+      --surface-alt-dark: #372d24;
+      --border-light: #e3dcd1;
+      --border-dark: #4b4035;
+      --text-light: #332920;
+      --text-dark: #f0edff;
+      --muted-light: #665c50;
+      --muted-dark: #c4b9ac;
+      --brand-light: #734826;
+      --brand-dark: #ddb28c;
+      --brand-hover-light: #5b3619;
+      --brand-hover-dark: #efd0b3;
+      --brand-text-light: #ffffff;
+      --brand-text-dark: #342416;
+      --brand-soft-light: #f1e8dd;
+      --brand-soft-dark: #3d3024;
+      --accent-gold-light: #965400;
+      --accent-gold-dark: #ffd17a;
+      --accent-gold-bg-light: #fff1d6;
+      --accent-gold-bg-dark: #392c19;
+      --json-key-light: #734826;
+      --json-key-dark: #e6cdb4;
+    }
+    body {
+      background-image: radial-gradient(ellipse 55% 30% at 5% 5%, color-mix(in srgb, #bea079 17%, transparent), transparent),
+                        radial-gradient(ellipse 50% 35% at 98% 35%, color-mix(in srgb, #f0b66d 12%, transparent), transparent);
+    }
+    .site-header {
+      border-block-end-color: color-mix(in srgb, var(--brand) 18%, var(--border));
+    }
+    .brand-mark {
+      background: linear-gradient(145deg, #966237, #633f22 72%, #492e18);
+      box-shadow: 0 5px 14px #7348263b;
+    }
+    .theme-toggle:hover { background: var(--brand-soft); color: var(--brand); }
+    .search-panel {
+      border-color: #967353;
+      background: radial-gradient(ellipse at 88% 12%, #9f7f56aa, transparent 44%),
+                  radial-gradient(ellipse at 70% 110%, #b4954c66, transparent 48%),
+                  linear-gradient(112deg, #3a2718 0%, #573c24 53%, #644c34 100%);
+      color: #fffdf2;
+      box-shadow: 0 16px 38px #5e422832, 0 2px 5px #5e422820;
+    }
+    .search-panel::before {
+      content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background-image: radial-gradient(#ffffff30 1px, transparent 1px);
+      background-size: 22px 22px;
+      mask-image: linear-gradient(to left, black, transparent 62%);
+    }
+    .hero-label { color: #ffe2a8; background: #ffda8c18; border-color: #ffe2a84d; }
+    .hero-label::before { background: #ffd183; box-shadow: 0 0 0 3px #ffd18325; }
+    .search-desc, .quick-row { color: #ebe1d4; }
+    .eiin-input { color: #332920; border-color: #e3dcd1; }
+    .input-wrap svg { color: #745d47; }
+    .eiin-input:focus { border-color: #ffd183; box-shadow: 0 0 0 3px #ffd18355; }
+    .btn-primary { color: #3f2b12; background: linear-gradient(120deg, #ffe19c, #ffb96e); box-shadow: 0 4px 12px #3b302430; }
+    .btn-primary:hover:not(:disabled) { background: linear-gradient(120deg, #ffebba, #ffc88d); }
+    .chip-btn { color: #f7f1e7; background: #ffffff1c; border-color: #ffffff50; }
+    .chip-btn:hover { color: white; background: #ffffff30; }
+    .empty-icon {
+      background: linear-gradient(145deg, var(--brand-soft), color-mix(in srgb, #ffc978 25%, var(--surface)));
+      box-shadow: 0 6px 16px #7856361c;
+    }
+    .generic-empty {
+      background: radial-gradient(ellipse at 50% 0%, var(--brand-soft), transparent 65%),
+                  radial-gradient(ellipse at 95% 100%, color-mix(in srgb, #f7bf70 12%, transparent), transparent 45%), var(--surface);
+    }
+    .card { border-block-start: 3px solid #836040; border-radius: var(--radius-lg); }
+    .card:nth-child(3n + 2) { border-block-start-color: #a38042; }
+    .card:nth-child(3n) { border-block-start-color: #d49a48; }
+    .photo-fallback { background: linear-gradient(135deg, var(--brand-soft), color-mix(in srgb, #bb9e71 25%, var(--surface))); }
+    .summary-card { border-inline-start: 4px solid var(--brand); }
+    .view-btn[aria-pressed="true"] { box-shadow: 0 2px 8px #7348262b; }
+
+    /* Animated perspective field */
+    .search-panel {
+      background: radial-gradient(ellipse at 82% 75%, #6b5335 0%, transparent 45%),
+                  radial-gradient(ellipse at 97% 0%, #5b412a 0%, transparent 38%),
+                  linear-gradient(115deg, #291c12 0%, #39291b 48%, #433324 100%);
+      border-color: #6b5945;
+      box-shadow: 0 18px 45px #47332132;
+    }
+    .search-panel::before { opacity: .32; }
+    .hero-content { max-inline-size: min(650px, 62%); }
+    .flow-scene {
+      position: absolute; z-index: 0; pointer-events: none;
+      inset-block: 0; inset-inline-end: 0; inline-size: 43%;
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, #000 13%);
+      background: radial-gradient(ellipse at 58% 61%, #a8834d3b, transparent 64%);
+    }
+    .flow-scene canvas { display: block; inline-size: 100%; block-size: 100%; }
+    .scene-caption {
+      position: absolute; inset-inline-end: 1.4rem; inset-block-end: .85rem;
+      color: #e3d2b7; font: 500 .58rem var(--font-mono);
+      letter-spacing: .18em; opacity: .7;
+    }
+    @media (max-width: 900px) {
+      .hero-content { max-inline-size: 65%; }
+      .flow-scene { inline-size: 37%; }
+    }
+    @media (max-width: 700px) {
+      .hero-content { max-inline-size: 100%; }
+      .flow-scene {
+        position: relative; margin: .4rem -1.5rem -1.5rem;
+        inline-size: calc(100% + 3rem); block-size: 170px;
+        mask-image: linear-gradient(to bottom, transparent, #000 15%);
+      }
+      .scene-caption { inset-block-end: .6rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="EIIN Info Viewer Home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">EIIN School Info Viewer</h1>
+          <p class="brand-subtitle">প্রতিষ্ঠান ও শিক্ষকদের তথ্য সুন্দরভাবে দেখুন (সরাসরি ছবিসহ)</p>
+        </div>
+      </a>
+
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="থিম পরিবর্তন করুন" title="লাইট / ডার্ক থিম">
+        <svg class="icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg class="icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="search-panel" aria-labelledby="searchTitle">
+      <div class="hero-content">
+      <div class="hero-label">EIIN DIRECTORY</div>
+      <h2 class="search-heading" id="searchTitle">EIIN নম্বর দিয়ে তথ্য খুঁজুন</h2>
+      <p class="search-desc">
+        স্কুল বা কলেজের EIIN নম্বর লিখে প্রতিষ্ঠানের তথ্য ও শিক্ষক-কর্মচারীদের তালিকা দেখুন। কার্ড, টেবিল অথবা JSON ভিউ বেছে নিন।
+      </p>
+
+      <form class="search-form" id="searchForm" novalidate>
+        <div class="input-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <label for="eiinInput" class="sr-only">EIIN নম্বর</label>
+          <input
+            type="text"
+            id="eiinInput"
+            name="eiin"
+            class="eiin-input"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="যেমন: 134176"
+            maxlength="12"
+            required
+          >
+        </div>
+
+        <button type="submit" class="btn-primary" id="searchBtn">
+          <span id="searchBtnLabel">তথ্য দেখুন</span>
+        </button>
+      </form>
+
+      <div class="quick-row">
+        <span>উদাহরণ:</span>
+        <button type="button" class="chip-btn" data-eiin="134176">134176</button>
+      </div>
+      </div>
+      <div class="flow-scene" aria-hidden="true">
+        <canvas id="flowCanvas"></canvas>
+        <span class="scene-caption">STRUCTURE FLOW</span>
+      </div>
+    </section>
+
+    <div class="status-banner" id="statusBanner" role="status" aria-live="polite" hidden></div>
+
+    <section class="summary-card" id="summaryCard" aria-label="প্রতিষ্ঠানের সারসংক্ষেপ" hidden>
+      <div>
+        <span class="summary-eyebrow" id="summaryEiin">EIIN</span>
+        <h2 class="summary-title" id="summaryName">—</h2>
+        <div class="summary-meta" id="summaryMeta"></div>
+      </div>
+      <div class="stat-grid" id="statGrid"></div>
+    </section>
+
+    <section class="toolbar" id="toolbar" aria-label="ফিল্টার ও ভিউ পরিবর্তন" hidden>
+      <div class="toolbar-filters">
+        <label for="filterInput" class="sr-only">নাম, মোবাইল, বিষয় বা ইমেইল দিয়ে খুঁজুন</label>
+        <input type="search" id="filterInput" class="filter-input" placeholder="নাম, মোবাইল, বিষয়, ইমেইল দিয়ে খুঁজুন…">
+
+        <label for="designationFilter" class="sr-only">পদবি অনুযায়ী ফিল্টার</label>
+        <select id="designationFilter" class="filter-select">
+          <option value="">সব পদবি (All)</option>
+        </select>
+      </div>
+
+      <div class="toolbar-actions">
+        <div class="segmented" role="group" aria-label="ভিউ মোড">
+          <button type="button" class="view-btn" data-view="cards" aria-pressed="true">কার্ড</button>
+          <button type="button" class="view-btn" data-view="table" aria-pressed="false">টেবিল</button>
+          <button type="button" class="view-btn" data-view="json" aria-pressed="false">JSON</button>
+        </div>
+
+        <button type="button" class="btn-secondary" id="copyJsonBtn" title="JSON কপি করুন">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+          </svg>
+          কপি
+        </button>
+
+        <button type="button" class="btn-secondary" id="downloadJsonBtn" title="JSON ফাইল ডাউনলোড করুন">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
+          </svg>
+          ডাউনলোড
+        </button>
+      </div>
+    </section>
+
+    <p class="result-count" id="resultCount" hidden></p>
+
+    <div class="skeleton-grid" id="skeletonGrid" aria-hidden="true" hidden>
+      <div class="skeleton-card"><div class="shimmer sk-img"></div><div class="sk-body"><div class="shimmer sk-line w-70"></div><div class="shimmer sk-line w-45"></div><div class="shimmer sk-line w-90"></div></div></div>
+      <div class="skeleton-card"><div class="shimmer sk-img"></div><div class="sk-body"><div class="shimmer sk-line w-70"></div><div class="shimmer sk-line w-45"></div><div class="shimmer sk-line w-90"></div></div></div>
+      <div class="skeleton-card"><div class="shimmer sk-img"></div><div class="sk-body"><div class="shimmer sk-line w-70"></div><div class="shimmer sk-line w-45"></div><div class="shimmer sk-line w-90"></div></div></div>
+      <div class="skeleton-card"><div class="shimmer sk-img"></div><div class="sk-body"><div class="shimmer sk-line w-70"></div><div class="shimmer sk-line w-45"></div><div class="shimmer sk-line w-90"></div></div></div>
+    </div>
+
+    <div class="generic-empty" id="emptyState">
+      <div class="empty-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+      </svg></div>
+      <h2>শুরু করতে একটি EIIN নম্বর লিখুন</h2>
+      <p>উপরে উদাহরণ হিসেবে <strong>134176</strong> বাটনে ক্লিক করেও দেখতে পারেন।</p>
+    </div>
+
+    <section class="card-grid" id="cardGrid" aria-label="শিক্ষক ও কর্মচারীদের তালিকা" hidden></section>
+
+    <div class="table-wrapper" id="tableWrapper" tabindex="0" role="region" aria-labelledby="tableCaption" hidden>
+      <table class="data-table">
+        <caption id="tableCaption">প্রতিষ্ঠানের শিক্ষক ও কর্মচারীদের বিস্তারিত তালিকা</caption>
+        <thead>
+          <tr>
+            <th scope="col">নাম</th>
+            <th scope="col">পদবি</th>
+            <th scope="col">বিষয়</th>
+            <th scope="col">মোবাইল</th>
+            <th scope="col">ইমেইল</th>
+            <th scope="col">জন্ম তারিখ</th>
+            <th scope="col">Emp ID</th>
+            <th scope="col">বিস্তারিত</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <section class="json-panel" id="jsonPanel" aria-label="ভিজ্যুয়াল JSON ভিউ" hidden>
+      <div class="json-panel-bar">
+        <h3 class="json-panel-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/>
+          </svg>
+          Formatted Visual JSON (ছবিগুলো সরাসরি প্রিভিউ হিসেবে দেখানো হয়েছে)
+        </h3>
+        <div style="display:flex; gap:0.4rem;">
+          <button type="button" class="btn-secondary" id="expandAllJsonBtn">সব খুলুন</button>
+          <button type="button" class="btn-secondary" id="collapseAllJsonBtn">সংকুচিত করুন</button>
+        </div>
+      </div>
+      <div class="json-tree" id="jsonTree"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>EIIN Info Viewer • শুধু EIIN দিয়ে সরাসরি JSON ডেটা ও ছবি সুন্দরভাবে দেখার টুল</div>
+      <div class="meta-credits" id="metaCredits"></div>
+    </div>
+  </footer>
+
+  <!-- Full Detail Modal -->
+  <dialog id="detailDialog" closedby="any" aria-labelledby="detailDialogTitle">
+    <div class="dialog-header">
+      <h1 class="dialog-title" id="detailDialogTitle">বিস্তারিত তথ্য</h1>
+      <form method="dialog">
+        <button type="submit" class="dialog-close" aria-label="বন্ধ করুন" autofocus>&times;</button>
+      </form>
+    </div>
+    <div class="dialog-body" id="detailDialogBody"></div>
+  </dialog>
+
+  <!-- Photo Lightbox Modal -->
+  <dialog id="photoDialog" closedby="any" aria-labelledby="photoDialogTitle">
+    <div class="dialog-header">
+      <h1 class="dialog-title" id="photoDialogTitle">ছবি</h1>
+      <form method="dialog">
+        <button type="submit" class="dialog-close" aria-label="বন্ধ করুন" autofocus>&times;</button>
+      </form>
+    </div>
+    <div class="dialog-body" id="photoDialogBody"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const API_BASE = 'https://eiintoscholinfofuckteam.myalltastingapi45345.workers.dev/';
+
+    const FIELD_LABELS = {
+      Id: 'Record ID',
+      EmpId: 'Employee ID',
+      FullName: 'নাম (English)',
+      FullNameBn: 'নাম (বাংলা)',
+      MobileNo: 'মোবাইল নম্বর',
+      DesignationNameBn: 'পদবি',
+      DistrictName: 'জেলা',
+      SubjectName: 'বিষয়',
+      IndexNo: 'ইনডেক্স নং',
+      Email: 'ইমেইল',
+      DateofBirth: 'জন্ম তারিখ',
+      InstituteManagementTypeId: 'ম্যানেজমেন্ট টাইপ ID',
+      InstituteInstituteCategoryId: 'ক্যাটাগরি ID',
+      InstituteInstituteNameInBangla: 'প্রতিষ্ঠানের নাম',
+      DesignationType: 'Designation Type',
+      PresentDesignationType: 'Present Designation Type',
+      JoiningDate: 'যোগদানের তারিখ',
+      PresentJoiningDate: 'বর্তমান যোগদান',
+      OSDJoiningDate: 'OSD যোগদান',
+      OthersJoiningDate: 'অন্যান্য যোগদান',
+      BCSBatchEn: 'BCS Batch (EN)',
+      BCSBatchBn: 'BCS Batch (BN)'
+    };
+
+    const IMAGE_KEY_RE = /(image|photo|avatar|picture|img|logo|thumb)/i;
+    const IMAGE_URL_RE = /^https?:\/\/.+\.(jpe?g|png|webp|gif|bmp|avif|svg)(\?.*)?$/i;
+
+    const state = {
+      eiin: '',
+      rawJson: null,
+      records: [],
+      meta: {},
+      view: 'cards',
+      query: '',
+      designation: ''
+    };
+
+    const el = {
+      themeToggle: document.getElementById('themeToggle'),
+      searchForm: document.getElementById('searchForm'),
+      eiinInput: document.getElementById('eiinInput'),
+      searchBtn: document.getElementById('searchBtn'),
+      searchBtnLabel: document.getElementById('searchBtnLabel'),
+      statusBanner: document.getElementById('statusBanner'),
+      summaryCard: document.getElementById('summaryCard'),
+      summaryEiin: document.getElementById('summaryEiin'),
+      summaryName: document.getElementById('summaryName'),
+      summaryMeta: document.getElementById('summaryMeta'),
+      statGrid: document.getElementById('statGrid'),
+      toolbar: document.getElementById('toolbar'),
+      filterInput: document.getElementById('filterInput'),
+      designationFilter: document.getElementById('designationFilter'),
+      copyJsonBtn: document.getElementById('copyJsonBtn'),
+      downloadJsonBtn: document.getElementById('downloadJsonBtn'),
+      resultCount: document.getElementById('resultCount'),
+      skeletonGrid: document.getElementById('skeletonGrid'),
+      emptyState: document.getElementById('emptyState'),
+      cardGrid: document.getElementById('cardGrid'),
+      tableWrapper: document.getElementById('tableWrapper'),
+      tableBody: document.getElementById('tableBody'),
+      jsonPanel: document.getElementById('jsonPanel'),
+      jsonTree: document.getElementById('jsonTree'),
+      expandAllJsonBtn: document.getElementById('expandAllJsonBtn'),
+      collapseAllJsonBtn: document.getElementById('collapseAllJsonBtn'),
+      metaCredits: document.getElementById('metaCredits'),
+      detailDialog: document.getElementById('detailDialog'),
+      detailDialogTitle: document.getElementById('detailDialogTitle'),
+      detailDialogBody: document.getElementById('detailDialogBody'),
+      photoDialog: document.getElementById('photoDialog'),
+      photoDialogTitle: document.getElementById('photoDialogTitle'),
+      photoDialogBody: document.getElementById('photoDialogBody'),
+      toast: document.getElementById('toast')
+    };
+
+    // Fallback for browsers without <dialog closedby="any">
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e, dialog) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
+        let pressedOutside = false;
+        dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e, dialog); });
+        dialog.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e, dialog)) dialog.close(); });
+      }
+    }
+
+    // Two-state color-scheme toggle per modern guidance
+    const metaScheme = document.querySelector('meta[name="color-scheme"]');
+    const systemDarkMql = window.matchMedia('(prefers-color-scheme: dark)');
+
+    el.themeToggle.addEventListener('click', () => {
+      const currentMeta = metaScheme.content;
+      const renderedDark = currentMeta === 'dark' || (currentMeta === 'light dark' && systemDarkMql.matches);
+      const target = renderedDark ? 'light' : 'dark';
+      const systemScheme = systemDarkMql.matches ? 'dark' : 'light';
+
+      if (target === systemScheme) {
+        try { localStorage.removeItem('color-scheme'); } catch {}
+        metaScheme.content = 'light dark';
+      } else {
+        try { localStorage.setItem('color-scheme', target); } catch {}
+        metaScheme.content = target;
+      }
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'color-scheme') {
+        metaScheme.content = (e.newValue === 'light' || e.newValue === 'dark') ? e.newValue : 'light dark';
+      }
+    });
+
+    // Helpers
+    let toastTimer;
+    function showToast(message) {
+      el.toast.textContent = message;
+      el.toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.toast.classList.remove('show'), 2200);
+    }
+
+    function cleanValue(value) {
+      if (value === null || value === undefined) return '';
+      const str = String(value).trim();
+      if (!str || /^not\s*available$/i.test(str) || str === 'N/A' || str === 'null') return '';
+      return str.replace(/^'+|'+$/g, '').trim();
+    }
+
+    function isAvailable(value) {
+      return cleanValue(value) !== '';
+    }
+
+    function isImageUrl(key, value) {
+      if (typeof value !== 'string') return false;
+      const trimmed = value.trim();
+      if (!/^https?:\/\//i.test(trimmed)) return false;
+      return IMAGE_URL_RE.test(trimmed) || IMAGE_KEY_RE.test(key || '');
+    }
+
+    function safeHttpUrl(url) {
+      try {
+        const u = new URL(url);
+        if (u.protocol === 'http:' || u.protocol === 'https:') return u.href;
+      } catch {}
+      return null;
+    }
+
+    function upgradeToHttps(url) {
+      const safe = safeHttpUrl(url);
+      if (!safe) return null;
+      return safe.startsWith('http://emis.gov.bd/')
+        ? safe.replace(/^http:\/\//i, 'https://')
+        : safe;
+    }
+
+    function getInitials(record) {
+      const name = cleanValue(record.FullName) || cleanValue(record.FullNameBn) || '?';
+      const parts = name.split(/\s+/).filter(Boolean);
+      if (parts.length >= 2) return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      return name.slice(0, 2).toUpperCase();
+    }
+
+    function findImageUrl(record) {
+      for (const [k, v] of Object.entries(record)) {
+        if (isImageUrl(k, v)) return v.trim();
+      }
+      return '';
+    }
+
+    function createSmartImage(rawUrl, altText, initials, className, fallbackClassName, onAllFail) {
+      const fbClass = fallbackClassName || (className === 'card-photo' ? 'photo-fallback' : 'table-thumb-fallback');
+      const safeOriginal = safeHttpUrl(rawUrl);
+      if (!safeOriginal) {
+        if (onAllFail) onAllFail();
+        return createFallbackAvatar(initials, fbClass);
+      }
+
+      const preferred = upgradeToHttps(safeOriginal);
+      const img = document.createElement('img');
+      img.className = className || '';
+      img.alt = altText;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.referrerPolicy = 'no-referrer';
+      img.src = preferred;
+
+      let triedOriginal = preferred === safeOriginal;
+      img.addEventListener('error', () => {
+        if (!triedOriginal) {
+          triedOriginal = true;
+          img.src = safeOriginal;
+          return;
+        }
+        const fallback = createFallbackAvatar(initials, fbClass);
+        img.replaceWith(fallback);
+        if (onAllFail) onAllFail();
+      });
+
+      return img;
+    }
+
+    function createFallbackAvatar(initials, className) {
+      const div = document.createElement('div');
+      div.className = className;
+      div.setAttribute('aria-hidden', 'true');
+      div.textContent = initials || '?';
+      return div;
+    }
+
+    function createSvgIcon(pathD, size = 16) {
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('width', String(size));
+      svg.setAttribute('height', String(size));
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '2');
+      svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
+      svg.setAttribute('aria-hidden', 'true');
+      for (const d of (Array.isArray(pathD) ? pathD : [pathD])) {
+        const p = document.createElementNS(ns, 'path');
+        p.setAttribute('d', d);
+        svg.appendChild(p);
+      }
+      return svg;
+    }
+
+    function setStatus(message, isError = false) {
+      if (!message) {
+        el.statusBanner.hidden = true;
+        el.statusBanner.textContent = '';
+        return;
+      }
+      el.statusBanner.hidden = false;
+      el.statusBanner.classList.toggle('error', isError);
+      el.statusBanner.textContent = message;
+    }
+
+    function setLoading(loading) {
+      el.searchBtn.disabled = loading;
+      el.searchBtnLabel.textContent = loading ? 'লোড হচ্ছে…' : 'তথ্য দেখুন';
+      const existingSpinner = el.searchBtn.querySelector('.spinner');
+      if (loading && !existingSpinner) {
+        const sp = document.createElement('span');
+        sp.className = 'spinner';
+        sp.setAttribute('aria-hidden', 'true');
+        el.searchBtn.prepend(sp);
+      } else if (!loading && existingSpinner) {
+        existingSpinner.remove();
+      }
+      el.skeletonGrid.hidden = !loading;
+      if (loading) {
+        el.emptyState.hidden = true;
+        el.summaryCard.hidden = true;
+        el.toolbar.hidden = true;
+        el.resultCount.hidden = true;
+        el.cardGrid.hidden = true;
+        el.tableWrapper.hidden = true;
+        el.jsonPanel.hidden = true;
+        setStatus('');
+      }
+    }
+
+    function normalizeResponse(data) {
+      if (Array.isArray(data)) {
+        return { records: data.filter((v) => v && typeof v === 'object'), meta: {} };
+      }
+      if (data && typeof data === 'object') {
+        const records = [];
+        const meta = {};
+        for (const [k, v] of Object.entries(data)) {
+          if (/^\d+$/.test(k) && v && typeof v === 'object') {
+            records.push(v);
+          } else {
+            meta[k] = v;
+          }
+        }
+        return { records, meta };
+      }
+      return { records: [], meta: {} };
+    }
+
+    function getFilteredRecords() {
+      const q = state.query.trim().toLowerCase();
+      return state.records.filter((r) => {
+        if (state.designation && cleanValue(r.DesignationNameBn) !== state.designation) {
+          return false;
+        }
+        if (!q) return true;
+        return Object.entries(r).some(([k, v]) => {
+          if (isImageUrl(k, v)) return false;
+          return String(v ?? '').toLowerCase().includes(q);
+        });
+      });
+    }
+
+    function openPhotoModal(rawUrl, title) {
+      const safeOriginal = safeHttpUrl(rawUrl);
+      if (!safeOriginal) return;
+      el.photoDialogTitle.textContent = title || 'ছবি';
+      el.photoDialogBody.replaceChildren();
+      const img = createSmartImage(safeOriginal, title || 'ছবি', '?', 'lightbox-img');
+      el.photoDialogBody.appendChild(img);
+      el.photoDialog.showModal();
+    }
+
+    function openDetailModal(record) {
+      const nameBn = cleanValue(record.FullNameBn);
+      const nameEn = cleanValue(record.FullName);
+      const title = nameBn || nameEn || 'বিস্তারিত তথ্য';
+      el.detailDialogTitle.textContent = title;
+      el.detailDialogBody.replaceChildren();
+
+      const hero = document.createElement('div');
+      hero.className = 'profile-hero';
+
+      const imgUrl = findImageUrl(record);
+      const frame = document.createElement('div');
+      frame.className = 'profile-photo-frame';
+      if (imgUrl) {
+        frame.appendChild(createSmartImage(imgUrl, title, getInitials(record), ''));
+        frame.style.cursor = 'zoom-in';
+        frame.addEventListener('click', () => openPhotoModal(imgUrl, title));
+      } else {
+        frame.appendChild(createFallbackAvatar(getInitials(record), 'photo-fallback'));
+      }
+      hero.appendChild(frame);
+
+      const heroText = document.createElement('div');
+      if (nameBn) {
+        const h2 = document.createElement('h2');
+        h2.style.margin = '0';
+        h2.style.fontSize = '1.35rem';
+        h2.textContent = nameBn;
+        heroText.appendChild(h2);
+      }
+      if (nameEn) {
+        const p = document.createElement('p');
+        p.style.margin = '0.2rem 0 0.5rem';
+        p.style.color = 'var(--muted)';
+        p.textContent = nameEn;
+        heroText.appendChild(p);
+      }
+      const desig = cleanValue(record.DesignationNameBn);
+      if (desig) {
+        const badge = document.createElement('span');
+        badge.className = 'table-badge';
+        badge.textContent = desig;
+        heroText.appendChild(badge);
+      }
+      hero.appendChild(heroText);
+      el.detailDialogBody.appendChild(hero);
+
+      const dl = document.createElement('dl');
+      dl.className = 'profile-fields';
+
+      for (const [k, v] of Object.entries(record)) {
+        // Never show raw image links anywhere
+        if (isImageUrl(k, v) || IMAGE_KEY_RE.test(k)) continue;
+        const cleaned = cleanValue(v);
+        if (!cleaned) continue;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'profile-field';
+        const dt = document.createElement('dt');
+        dt.textContent = FIELD_LABELS[k] || k;
+        const dd = document.createElement('dd');
+
+        if (k === 'MobileNo') {
+          const a = document.createElement('a');
+          a.href = `tel:${cleaned.replace(/[^\d+]/g, '')}`;
+          a.className = 'mono';
+          a.style.color = 'var(--brand)';
+          a.textContent = cleaned;
+          dd.appendChild(a);
+        } else if (k === 'Email' && cleaned.includes('@')) {
+          const a = document.createElement('a');
+          a.href = `mailto:${cleaned}`;
+          a.style.color = 'var(--brand)';
+          a.textContent = cleaned;
+          dd.appendChild(a);
+        } else {
+          dd.textContent = cleaned;
+          if (/Id$/i.test(k)) dd.classList.add('mono');
+        }
+
+        wrap.append(dt, dd);
+        dl.appendChild(wrap);
+      }
+
+      el.detailDialogBody.appendChild(dl);
+      el.detailDialog.showModal();
+    }
+
+    function renderSummary() {
+      const first = state.records[0] || {};
+      const instituteName = cleanValue(first.InstituteInstituteNameInBangla) || `EIIN ${state.eiin}`;
+      const withPhotos = state.records.filter((r) => !!findImageUrl(r)).length;
+      const designations = [...new Set(state.records.map((r) => cleanValue(r.DesignationNameBn)).filter(Boolean))];
+      const subjects = [...new Set(state.records.map((r) => cleanValue(r.SubjectName)).filter(Boolean))];
+
+      el.summaryEiin.textContent = `EIIN: ${state.eiin}`;
+      el.summaryName.textContent = instituteName;
+      el.summaryMeta.replaceChildren();
+
+      const district = cleanValue(first.DistrictName);
+      if (district) {
+        const span = document.createElement('span');
+        span.textContent = `জেলা: ${district}`;
+        el.summaryMeta.appendChild(span);
+      }
+      if (designations.length) {
+        const span = document.createElement('span');
+        span.textContent = `মোট পদবি: ${designations.length}`;
+        el.summaryMeta.appendChild(span);
+      }
+
+      el.statGrid.replaceChildren();
+      const stats = [
+        { value: state.records.length, label: 'মোট তথ্য' },
+        { value: withPhotos, label: 'ছবিসহ' },
+        { value: subjects.length, label: 'বিষয়' }
+      ];
+      for (const s of stats) {
+        const box = document.createElement('div');
+        box.className = 'stat-box';
+        const val = document.createElement('span');
+        val.className = 'stat-value';
+        val.textContent = String(s.value);
+        const lbl = document.createElement('span');
+        lbl.className = 'stat-label';
+        lbl.textContent = s.label;
+        box.append(val, lbl);
+        el.statGrid.appendChild(box);
+      }
+
+      // Populate designation filter dropdown
+      el.designationFilter.replaceChildren();
+      const allOpt = document.createElement('option');
+      allOpt.value = '';
+      allOpt.textContent = 'সব পদবি (All)';
+      el.designationFilter.appendChild(allOpt);
+      for (const d of designations) {
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = d;
+        el.designationFilter.appendChild(opt);
+      }
+      el.designationFilter.value = state.designation;
+
+      // Footer meta credits if present
+      el.metaCredits.replaceChildren();
+      for (const [k, v] of Object.entries(state.meta)) {
+        const val = cleanValue(v);
+        if (!val || isImageUrl(k, v)) continue;
+        const span = document.createElement('span');
+        span.textContent = `${k}: ${val}`;
+        el.metaCredits.appendChild(span);
+      }
+
+      el.summaryCard.hidden = false;
+    }
+
+    function createDetailRow(label, valueNode) {
+      const wrap = document.createElement('div');
+      wrap.className = 'detail-row';
+      const dt = document.createElement('dt');
+      dt.textContent = label;
+      const dd = document.createElement('dd');
+      dd.appendChild(valueNode);
+      wrap.append(dt, dd);
+      return wrap;
+    }
+
+    function renderCards(list) {
+      el.cardGrid.replaceChildren();
+      const frag = document.createDocumentFragment();
+
+      list.forEach((record, index) => {
+        const card = document.createElement('article');
+        card.className = 'card';
+
+        const nameBn = cleanValue(record.FullNameBn);
+        const nameEn = cleanValue(record.FullName);
+        const displayName = nameBn || nameEn || `Record #${index + 1}`;
+        const desig = cleanValue(record.DesignationNameBn);
+        const imgUrl = findImageUrl(record);
+        const initials = getInitials(record);
+
+        // Region 1: Media
+        const media = document.createElement('div');
+        media.className = 'card-media';
+
+        const avatarBtn = document.createElement('button');
+        avatarBtn.type = 'button';
+        avatarBtn.className = 'avatar-btn';
+        if (imgUrl) {
+          avatarBtn.setAttribute('aria-label', `${displayName} এর ছবি বড় করে দেখুন`);
+          const openHandler = () => openPhotoModal(imgUrl, displayName);
+          avatarBtn.addEventListener('click', openHandler);
+          avatarBtn.appendChild(createSmartImage(imgUrl, displayName, initials, 'card-photo', 'photo-fallback', () => {
+            avatarBtn.removeEventListener('click', openHandler);
+            avatarBtn.style.cursor = 'default';
+            avatarBtn.setAttribute('aria-label', `${displayName} এর ছবি পাওয়া যায়নি`);
+          }));
+        } else {
+          avatarBtn.style.cursor = 'default';
+          avatarBtn.setAttribute('aria-label', `${displayName} এর কোনো ছবি নেই`);
+          avatarBtn.appendChild(createFallbackAvatar(initials, 'photo-fallback'));
+        }
+        media.appendChild(avatarBtn);
+
+        if (desig) {
+          const badge = document.createElement('span');
+          badge.className = 'badge-overlay';
+          if (/প্রধান শিক্ষক/.test(desig) && !/সহকারী/.test(desig)) {
+            badge.classList.add('is-head');
+          }
+          badge.textContent = desig;
+          media.appendChild(badge);
+        }
+
+        const idxPill = document.createElement('span');
+        idxPill.className = 'index-pill';
+        idxPill.textContent = `#${index + 1}`;
+        media.appendChild(idxPill);
+
+        // Region 2: Header
+        const header = document.createElement('header');
+        header.className = 'card-header';
+        const h3 = document.createElement('h3');
+        h3.className = 'card-title';
+        h3.textContent = displayName;
+        header.appendChild(h3);
+        if (nameBn && nameEn) {
+          const sub = document.createElement('p');
+          sub.className = 'card-subtitle';
+          sub.textContent = nameEn;
+          header.appendChild(sub);
+        }
+
+        // Region 3: Body
+        const body = document.createElement('div');
+        body.className = 'card-body';
+        const dl = document.createElement('dl');
+        dl.className = 'detail-list';
+
+        const subject = cleanValue(record.SubjectName);
+        if (subject) {
+          dl.appendChild(createDetailRow('বিষয়', document.createTextNode(subject)));
+        }
+
+        const mobile = cleanValue(record.MobileNo);
+        if (mobile) {
+          const fragPhone = document.createDocumentFragment();
+          const a = document.createElement('a');
+          a.href = `tel:${mobile.replace(/[^\d+]/g, '')}`;
+          a.className = 'mono';
+          a.textContent = mobile;
+          const cp = document.createElement('button');
+          cp.type = 'button';
+          cp.className = 'copy-mini';
+          cp.textContent = 'কপি';
+          cp.addEventListener('click', () => {
+            navigator.clipboard?.writeText(mobile).then(() => showToast('মোবাইল নম্বর কপি হয়েছে'));
+          });
+          fragPhone.append(a, cp);
+          dl.appendChild(createDetailRow('মোবাইল', fragPhone));
+        }
+
+        const email = cleanValue(record.Email);
+        if (email) {
+          const a = document.createElement('a');
+          if (email.includes('@')) a.href = `mailto:${email}`;
+          a.textContent = email;
+          dl.appendChild(createDetailRow('ইমেইল', a));
+        }
+
+        const dob = cleanValue(record.DateofBirth);
+        if (dob) {
+          dl.appendChild(createDetailRow('জন্ম তারিখ', document.createTextNode(dob)));
+        }
+
+        const empId = cleanValue(record.EmpId);
+        if (empId) {
+          const sp = document.createElement('span');
+          sp.className = 'mono';
+          sp.textContent = empId;
+          dl.appendChild(createDetailRow('Emp ID', sp));
+        }
+
+        // Fallback: if this record came from a completely different API shape
+        if (!subject && !mobile && !email && !dob && !empId) {
+          let shown = 0;
+          for (const [k, v] of Object.entries(record)) {
+            if (shown >= 5) break;
+            if (isImageUrl(k, v) || IMAGE_KEY_RE.test(k)) continue;
+            const c = cleanValue(v);
+            if (!c) continue;
+            dl.appendChild(createDetailRow(k, document.createTextNode(c)));
+            shown++;
+          }
+        }
+
+        body.appendChild(dl);
+
+        // Region 4: Footer
+        const footer = document.createElement('footer');
+        footer.className = 'card-footer';
+
+        const actions = document.createElement('div');
+        actions.className = 'card-footer-actions';
+        if (mobile) {
+          const callA = document.createElement('a');
+          callA.className = 'icon-btn';
+          callA.href = `tel:${mobile.replace(/[^\d+]/g, '')}`;
+          callA.title = 'কল করুন';
+          callA.setAttribute('aria-label', `${displayName} কে কল করুন`);
+          callA.appendChild(createSvgIcon('M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z', 15));
+          actions.appendChild(callA);
+        }
+        if (email && email.includes('@')) {
+          const mailA = document.createElement('a');
+          mailA.className = 'icon-btn';
+          mailA.href = `mailto:${email}`;
+          mailA.title = 'ইমেইল পাঠান';
+          mailA.setAttribute('aria-label', `${displayName} কে ইমেইল পাঠান`);
+          mailA.appendChild(createSvgIcon(['M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z', 'm22 6-10 7L2 6'], 15));
+          actions.appendChild(mailA);
+        }
+
+        const moreBtn = document.createElement('button');
+        moreBtn.type = 'button';
+        moreBtn.className = 'details-trigger';
+        moreBtn.textContent = 'বিস্তারিত →';
+        moreBtn.addEventListener('click', () => openDetailModal(record));
+
+        footer.append(actions, moreBtn);
+        card.append(media, header, body, footer);
+        frag.appendChild(card);
+      });
+
+      el.cardGrid.appendChild(frag);
+    }
+
+    function renderTable(list) {
+      el.tableBody.replaceChildren();
+      const frag = document.createDocumentFragment();
+
+      list.forEach((record, index) => {
+        const tr = document.createElement('tr');
+        const nameBn = cleanValue(record.FullNameBn);
+        const nameEn = cleanValue(record.FullName);
+        const displayName = nameBn || nameEn || `Record #${index + 1}`;
+        const imgUrl = findImageUrl(record);
+        const initials = getInitials(record);
+
+        const th = document.createElement('th');
+        th.scope = 'row';
+        const person = document.createElement('div');
+        person.className = 'table-person';
+
+        const thumbBtn = document.createElement('button');
+        thumbBtn.type = 'button';
+        thumbBtn.className = 'table-thumb-btn';
+        if (imgUrl) {
+          thumbBtn.setAttribute('aria-label', `${displayName} এর ছবি বড় করে দেখুন`);
+          const openHandler = () => openPhotoModal(imgUrl, displayName);
+          thumbBtn.addEventListener('click', openHandler);
+          thumbBtn.appendChild(createSmartImage(imgUrl, displayName, initials, '', 'table-thumb-fallback', () => {
+            thumbBtn.removeEventListener('click', openHandler);
+            thumbBtn.style.cursor = 'default';
+            thumbBtn.setAttribute('aria-label', `${displayName} এর ছবি পাওয়া যায়নি`);
+          }));
+        } else {
+          thumbBtn.style.cursor = 'default';
+          thumbBtn.appendChild(createFallbackAvatar(initials, 'table-thumb-fallback'));
+        }
+
+        const nameWrap = document.createElement('div');
+        nameWrap.textContent = displayName;
+        if (nameBn && nameEn) {
+          const sub = document.createElement('span');
+          sub.className = 'table-sub';
+          sub.textContent = nameEn;
+          nameWrap.appendChild(sub);
+        }
+        person.append(thumbBtn, nameWrap);
+        th.appendChild(person);
+        tr.appendChild(th);
+
+        const addCell = (label, content, isMono = false) => {
+          const td = document.createElement('td');
+          td.dataset.label = label;
+          if (isMono) td.className = 'mono';
+          if (content instanceof Node) td.appendChild(content);
+          else td.textContent = content || '—';
+          tr.appendChild(td);
+        };
+
+        const desig = cleanValue(record.DesignationNameBn);
+        if (desig) {
+          const badge = document.createElement('span');
+          badge.className = 'table-badge';
+          badge.textContent = desig;
+          addCell('পদবি', badge);
+        } else {
+          addCell('পদবি', '—');
+        }
+
+        addCell('বিষয়', cleanValue(record.SubjectName) || '—');
+
+        const mobile = cleanValue(record.MobileNo);
+        if (mobile) {
+          const a = document.createElement('a');
+          a.href = `tel:${mobile.replace(/[^\d+]/g, '')}`;
+          a.style.color = 'var(--brand)';
+          a.style.textDecoration = 'none';
+          a.textContent = mobile;
+          addCell('মোবাইল', a, true);
+        } else {
+          addCell('মোবাইল', '—');
+        }
+
+        const email = cleanValue(record.Email);
+        if (email && email.includes('@')) {
+          const a = document.createElement('a');
+          a.href = `mailto:${email}`;
+          a.style.color = 'var(--brand)';
+          a.style.textDecoration = 'none';
+          a.textContent = email;
+          addCell('ইমেইল', a);
+        } else {
+          addCell('ইমেইল', email || '—');
+        }
+
+        addCell('জন্ম তারিখ', cleanValue(record.DateofBirth) || '—');
+        addCell('Emp ID', cleanValue(record.EmpId) || '—', true);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'details-trigger';
+        btn.textContent = 'দেখুন';
+        btn.addEventListener('click', () => openDetailModal(record));
+        addCell('বিস্তারিত', btn);
+
+        frag.appendChild(tr);
+      });
+
+      el.tableBody.appendChild(frag);
+    }
+
+    // Visual JSON renderer: renders image URLs directly as inline preview thumbnails (never raw links!)
+    function buildJsonNode(value, keyName, depth, isLast) {
+      const comma = isLast ? '' : ',';
+
+      if (value !== null && typeof value === 'object') {
+        const isArr = Array.isArray(value);
+        const entries = isArr ? value.map((v, i) => [String(i), v]) : Object.entries(value);
+        const details = document.createElement('details');
+        details.className = 'json-collapse';
+        if (depth < 1 || (depth === 1 && entries.length > 0 && Number(keyName) < 2)) {
+          details.open = true;
+        }
+
+        const summary = document.createElement('summary');
+        if (keyName !== null) {
+          const kSpan = document.createElement('span');
+          kSpan.className = 'json-key';
+          kSpan.textContent = `"${keyName}"`;
+          const colon = document.createElement('span');
+          colon.className = 'json-punct';
+          colon.textContent = ': ';
+          summary.append(kSpan, colon);
+        }
+
+        const openBracket = document.createElement('span');
+        openBracket.className = 'json-punct';
+        openBracket.textContent = isArr ? `[ ${entries.length} items ]` : `{ `;
+        summary.appendChild(openBracket);
+
+        if (!isArr) {
+          const previewImg = findImageUrl(value);
+          if (previewImg) {
+            const thumb = createSmartImage(
+              previewImg,
+              cleanValue(value.FullNameBn || value.FullName || keyName),
+              getInitials(value),
+              'json-preview-thumb',
+              'json-preview-thumb table-thumb-fallback'
+            );
+            summary.appendChild(thumb);
+          }
+          const titleHint = cleanValue(value.FullNameBn || value.FullName || value.name || '');
+          if (titleHint) {
+            const hint = document.createElement('span');
+            hint.style.fontFamily = 'var(--font-sans)';
+            hint.style.color = 'var(--text)';
+            hint.style.fontWeight = '600';
+            hint.style.marginInline = '0.2rem 0.35rem';
+            hint.textContent = titleHint;
+            summary.appendChild(hint);
+          }
+          const closePreview = document.createElement('span');
+          closePreview.className = 'json-punct';
+          closePreview.textContent = `${entries.length} keys }${comma}`;
+          summary.appendChild(closePreview);
+        }
+
+        details.appendChild(summary);
+
+        const childrenWrap = document.createElement('div');
+        childrenWrap.className = 'json-node';
+        entries.forEach(([k, v], i) => {
+          childrenWrap.appendChild(buildJsonNode(v, isArr ? null : k, depth + 1, i === entries.length - 1));
+        });
+        details.appendChild(childrenWrap);
+        return details;
+      }
+
+      const line = document.createElement('div');
+      line.className = 'json-line';
+      if (keyName !== null) {
+        const kSpan = document.createElement('span');
+        kSpan.className = 'json-key';
+        kSpan.textContent = `"${keyName}"`;
+        const colon = document.createElement('span');
+        colon.className = 'json-punct';
+        colon.textContent = ': ';
+        line.append(kSpan, colon);
+      }
+
+      if (typeof value === 'string' && isImageUrl(keyName, value)) {
+        // Show the image directly instead of printing its URL link!
+        const wrap = document.createElement('span');
+        wrap.className = 'json-img-wrap';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'json-img-btn';
+        btn.setAttribute('aria-label', 'ছবি বড় করে দেখুন');
+        const cap = document.createElement('span');
+        cap.className = 'json-img-caption';
+        cap.textContent = 'ছবি প্রিভিউ (বড় করতে ক্লিক করুন)';
+        const openHandler = () => openPhotoModal(value, keyName || 'Image Preview');
+        btn.addEventListener('click', openHandler);
+        btn.appendChild(createSmartImage(value, keyName || 'Image', 'N/A', '', 'table-thumb-fallback', () => {
+          btn.removeEventListener('click', openHandler);
+          btn.style.cursor = 'default';
+          btn.setAttribute('aria-label', 'ছবি পাওয়া যায়নি');
+          cap.textContent = 'ছবি লোড হয়নি (সার্ভারে পাওয়া যায়নি)';
+        }));
+        wrap.append(btn, cap);
+        line.appendChild(wrap);
+      } else if (typeof value === 'string') {
+        const sp = document.createElement('span');
+        if (/^not\s*available$/i.test(value.trim())) {
+          sp.className = 'json-na';
+          sp.textContent = `"${value}"`;
+        } else {
+          sp.className = 'json-str';
+          sp.textContent = `"${cleanValue(value) || value}"`;
+        }
+        line.appendChild(sp);
+      } else if (typeof value === 'number') {
+        const sp = document.createElement('span');
+        sp.className = 'json-num';
+        sp.textContent = String(value);
+        line.appendChild(sp);
+      } else if (typeof value === 'boolean' || value === null) {
+        const sp = document.createElement('span');
+        sp.className = 'json-bool';
+        sp.textContent = String(value);
+        line.appendChild(sp);
+      }
+
+      if (comma) {
+        const c = document.createElement('span');
+        c.className = 'json-punct';
+        c.textContent = comma;
+        line.appendChild(c);
+      }
+      return line;
+    }
+
+    function renderJsonView() {
+      el.jsonTree.replaceChildren();
+      if (state.rawJson === null) return;
+      el.jsonTree.appendChild(buildJsonNode(state.rawJson, null, 0, true));
+    }
+
+    function renderCurrentView() {
+      if (!state.rawJson) return;
+
+      const hasRecords = state.records.length > 0;
+      const filtered = hasRecords ? getFilteredRecords() : [];
+
+      el.toolbar.hidden = !hasRecords;
+      el.resultCount.hidden = !hasRecords;
+      if (hasRecords) {
+        el.resultCount.textContent =
+          filtered.length === state.records.length
+            ? `মোট ${state.records.length} টি তথ্য দেখানো হচ্ছে`
+            : `${state.records.length} টির মধ্যে ${filtered.length} টি পাওয়া গেছে`;
+      }
+
+      for (const btn of document.querySelectorAll('.view-btn')) {
+        btn.setAttribute('aria-pressed', String(btn.dataset.view === state.view));
+      }
+
+      el.cardGrid.hidden = state.view !== 'cards' || !hasRecords;
+      el.tableWrapper.hidden = state.view !== 'table' || !hasRecords;
+      el.jsonPanel.hidden = state.view !== 'json';
+
+      if (state.view === 'cards' && hasRecords) {
+        if (filtered.length === 0) {
+          el.cardGrid.replaceChildren();
+          const empty = document.createElement('div');
+          empty.className = 'generic-empty';
+          empty.style.gridColumn = '1 / -1';
+          const h = document.createElement('h2');
+          h.textContent = 'কোনো মিল পাওয়া যায়নি';
+          const p = document.createElement('p');
+          p.textContent = 'অন্য নাম, বিষয় বা পদবি দিয়ে চেষ্টা করুন।';
+          empty.append(h, p);
+          el.cardGrid.appendChild(empty);
+        } else {
+          renderCards(filtered);
+        }
+      } else if (state.view === 'table' && hasRecords) {
+        renderTable(filtered);
+      } else if (state.view === 'json') {
+        renderJsonView();
+      }
+    }
+
+    async function fetchEiin(eiinRaw) {
+      const eiin = String(eiinRaw || '').trim();
+      if (!/^\d+$/.test(eiin)) {
+        setStatus('অনুগ্রহ করে সঠিক EIIN নম্বর (শুধু সংখ্যা) লিখুন।', true);
+        el.eiinInput.focus();
+        return;
+      }
+
+      state.eiin = eiin;
+      state.query = '';
+      state.designation = '';
+      el.filterInput.value = '';
+      setLoading(true);
+
+      // Keep URL shareable with ?eiin=...
+      const url = new URL(window.location.href);
+      url.searchParams.set('eiin', eiin);
+      window.history.replaceState({}, '', url);
+
+      try {
+        const res = await fetch(`${API_BASE}?eiin=${encodeURIComponent(eiin)}`);
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        const { records, meta } = normalizeResponse(data);
+
+        state.rawJson = data;
+        state.records = records;
+        state.meta = meta;
+
+        setLoading(false);
+
+        if (records.length === 0) {
+          state.view = 'json';
+          setStatus('এই EIIN এর জন্য কোনো তালিকা পাওয়া যায়নি — নিচে প্রাপ্ত JSON ডেটা দেখানো হলো।', false);
+          el.summaryCard.hidden = true;
+          renderCurrentView();
+          return;
+        }
+
+        renderSummary();
+        renderCurrentView();
+      } catch (err) {
+        setLoading(false);
+        el.emptyState.hidden = false;
+        setStatus(`তথ্য লোড করা যায়নি (${err.message || 'Network error'})। ইন্টারনেট সংযোগ বা EIIN নম্বর যাচাই করে আবার চেষ্টা করুন।`, true);
+      }
+    }
+
+    // Event wiring
+    el.searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      fetchEiin(el.eiinInput.value);
+    });
+
+    for (const chip of document.querySelectorAll('[data-eiin]')) {
+      chip.addEventListener('click', () => {
+        el.eiinInput.value = chip.dataset.eiin;
+        fetchEiin(chip.dataset.eiin);
+      });
+    }
+
+    el.filterInput.addEventListener('input', () => {
+      state.query = el.filterInput.value;
+      renderCurrentView();
+    });
+
+    el.designationFilter.addEventListener('change', () => {
+      state.designation = el.designationFilter.value;
+      renderCurrentView();
+    });
+
+    for (const btn of document.querySelectorAll('.view-btn')) {
+      btn.addEventListener('click', () => {
+        state.view = btn.dataset.view;
+        renderCurrentView();
+      });
+    }
+
+    el.copyJsonBtn.addEventListener('click', async () => {
+      if (!state.rawJson) return;
+      try {
+        await navigator.clipboard.writeText(JSON.stringify(state.rawJson, null, 2));
+        showToast('সম্পূর্ণ JSON কপি হয়েছে!');
+      } catch {
+        showToast('কপি করা যায়নি');
+      }
+    });
+
+    el.downloadJsonBtn.addEventListener('click', () => {
+      if (!state.rawJson) return;
+      const blob = new Blob([JSON.stringify(state.rawJson, null, 2)], { type: 'application/json;charset=utf-8' });
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = `eiin-${state.eiin || 'data'}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+      showToast(`eiin-${state.eiin}.json ডাউনলোড শুরু হয়েছে`);
+    });
+
+    el.expandAllJsonBtn.addEventListener('click', () => {
+      for (const d of el.jsonTree.querySelectorAll('details')) d.open = true;
+    });
+
+    el.collapseAllJsonBtn.addEventListener('click', () => {
+      const all = el.jsonTree.querySelectorAll('details');
+      all.forEach((d, i) => { d.open = i === 0; });
+    });
+
+    // Auto-load if ?eiin= is present in the URL
+    const initialEiin = new URLSearchParams(window.location.search).get('eiin');
+    if (initialEiin && /^\d+$/.test(initialEiin.trim())) {
+      el.eiinInput.value = initialEiin.trim();
+      fetchEiin(initialEiin.trim());
+    }
+  </script>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('flowCanvas');
+      const scene = canvas.parentElement;
+      const panel = scene.closest('.search-panel');
+      const ctx = canvas.getContext('2d', { alpha: true });
+      if (!ctx) return;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let width = 0, height = 0, frame = 0, visible = true;
+      let targetX = 0, targetY = 0, pointerX = 0, pointerY = 0;
+      let lastTime = 0, elapsed = 0;
+      const columns = 65, rows = 43;
+      const points = new Float32Array(columns * rows * 3);
+      const projected = new Float32Array(columns * rows * 3);
+      for (let j = 0; j < rows; j++) {
+        for (let i = 0; i < columns; i++) {
+          const k = (j * columns + i) * 3;
+          points[k] = (i / (columns - 1) - .5) * 3.1;
+          points[k + 1] = (j / (rows - 1) - .5) * 2.15;
+          points[k + 2] = Math.sin(i * 73.13 + j * 19.71) * .5 + .5;
+        }
+      }
+      function resize() {
+        const rect = scene.getBoundingClientRect();
+        width = rect.width; height = rect.height;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        draw();
+      }
+      function draw() {
+        if (!width || !height) return;
+        pointerX += (targetX - pointerX) * .065;
+        pointerY += (targetY - pointerY) * .065;
+        ctx.clearRect(0, 0, width, height);
+        const t = elapsed * .00055;
+        const scale = Math.min(width * .33, height * .39);
+        const yaw = -.36 + pointerX * .23;
+        const pitch = .74 + pointerY * .18;
+        const cy = Math.cos(yaw), sy = Math.sin(yaw);
+        const cp = Math.cos(pitch), sp = Math.sin(pitch);
+        for (let k = 0; k < points.length; k += 3) {
+          const x = points[k], z = points[k + 1];
+          const mound = Math.exp(-((x - .18) ** 2 * .95 + (z + .08) ** 2 * 1.25));
+          const y = .82 * mound
+            + .12 * Math.sin(x * 3.7 + z * 2.1 + t * 2.2)
+            + .065 * Math.cos(z * 5.2 - t * 1.7);
+          const rx = x * cy - z * sy;
+          const rz = x * sy + z * cy;
+          const ry = y * cp - rz * sp;
+          const depth = y * sp + rz * cp;
+          const perspective = 3.7 / (3.7 + depth);
+          projected[k] = width * .53 + rx * scale * perspective;
+          projected[k + 1] = height * .60 - ry * scale * perspective;
+          projected[k + 2] = perspective * (.55 + mound * .65);
+        }
+        // Draw the fine connecting lines first to keep the points crisp.
+        ctx.lineWidth = .55;
+        ctx.strokeStyle = 'rgba(244, 155, 86, .20)';
+        ctx.beginPath();
+        for (let j = 0; j < rows; j += 2) {
+          for (let i = 0; i < columns; i++) {
+            const k = (j * columns + i) * 3;
+            if (!i) ctx.moveTo(projected[k], projected[k + 1]);
+            else ctx.lineTo(projected[k], projected[k + 1]);
+          }
+        }
+        ctx.stroke();
+        const colors = ['#a3825b', '#bc996a', '#d7b57a', '#e9ce96', '#ffe0a0'];
+        for (let c = 0; c < colors.length; c++) {
+          ctx.fillStyle = colors[c];
+          ctx.beginPath();
+          for (let k = 0; k < points.length; k += 3) {
+            const strength = projected[k + 2];
+            const seed = points[k + 2];
+            const bucket = seed > .985 && strength > 1 ? 4
+              : strength > 1.12 ? 3 : strength > .96 ? 2 : seed > .5 ? 1 : 0;
+            if (bucket !== c) continue;
+            const radius = Math.max(.45, Math.min(1.65, strength * (.70 + seed * .42)));
+            const x = projected[k], y = projected[k + 1];
+            ctx.moveTo(x + radius, y);
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+          }
+          ctx.fill();
+        }
+      }
+      function animate(now) {
+        frame = 0;
+        if (!visible || document.hidden || reduced.matches) return;
+        if (lastTime) elapsed += Math.min(40, now - lastTime);
+        lastTime = now;
+        draw();
+        frame = requestAnimationFrame(animate);
+      }
+      function sync() {
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0; lastTime = 0;
+        if (visible && !document.hidden && !reduced.matches) frame = requestAnimationFrame(animate);
+        else draw();
+      }
+      panel.addEventListener('pointermove', e => {
+        if (reduced.matches) return;
+        const r = panel.getBoundingClientRect();
+        targetX = ((e.clientX - r.left) / r.width - .5) * 2;
+        targetY = ((e.clientY - r.top) / r.height - .5) * 2;
+      });
+      panel.addEventListener('pointerleave', () => { targetX = 0; targetY = 0; });
+      if ('ResizeObserver' in window) new ResizeObserver(resize).observe(scene);
+      else window.addEventListener('resize', resize);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(entries => {
+          visible = entries[0].isIntersecting; sync();
+        }).observe(scene);
+      }
+      document.addEventListener('visibilitychange', sync);
+      reduced.addEventListener('change', sync);
+      resize(); sync();
+    })();
+  </script>
+</body>
+</html>
